@@ -1,0 +1,25 @@
+syntax = "proto3";
+
+package greeter;
+
+option go_package = "github.com/dmehra2102/gRPC-prod-demo-app/proto";
+
+// The greeting service defination
+service GreeterService {
+    // Unary RPC
+    rpc SayHello (HelloRequest) returns (HelloResponse) {}
+
+    // Server streaming RPC
+    rpc StreamHello(HelloRequest) returns (stream HelloResponse) {}
+}
+
+// The Request message
+message HelloRequest {
+    string name = 1;
+}
+
+// The response message
+message HelloResponse {
+    string message = 1;
+    string hostname = 2;
+}
